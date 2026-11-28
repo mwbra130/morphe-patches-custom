@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "0.8.6",
+  "version": "0.8.7",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -210,73 +210,6 @@
               },
               "isExperimental": false,
               "minSdk": 32,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Bypass PairIP license check",
-      "description": "Disables Material Capsule's PairIP / Play licence verification so the app runs after Morphe re-signs it. Restores the real Application class (com.pryshedko.mtisland.App).",
-      "default": true,
-      "category": null,
-      "dependencies": [
-        "ResourcePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.pryshedko.mtisland",
-          "name": "Material Capsule",
-          "description": null,
-          "apkFileType": "APKS",
-          "appIconColor": "#6750A4",
-          "signatures": [
-            "63e05db5ac02a4147a134b5209edca396cce8c46a9edb09b3173d3d5c821341e"
-          ],
-          "targets": [
-            {
-              "version": "17.3",
-              "versionCodes": {
-                "ARM64_V8A": 173
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Bypass PairIP license check",
-      "description": "Disables Pdb's PairIP / Play licence verification so the app runs after Morphe re-signs it. Restores the real Application class (pdb.app.App).",
-      "default": true,
-      "category": null,
-      "dependencies": [
-        "ResourcePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "pdb.app",
-          "name": "Pdb",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#6C5CE7",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "2.135.1",
-              "versionCodes": {
-                "ARM64_V8A": 2709,
-                "ARMEABI_V7A": 2709,
-                "X86_64": 2709,
-                "X86": 2709
-              },
-              "isExperimental": false,
-              "minSdk": null,
               "description": null
             }
           ]
@@ -582,6 +515,73 @@
                 "ARMEABI_V7A": 1130100213,
                 "X86_64": 1130100213,
                 "X86": 1130100213
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable PairIP license check",
+      "description": "Disables PairIP license verification, VM checks, and repeated background checks.",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "ResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.pryshedko.mtisland",
+          "name": "Material Capsule",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#6750A4",
+          "signatures": [
+            "63e05db5ac02a4147a134b5209edca396cce8c46a9edb09b3173d3d5c821341e"
+          ],
+          "targets": [
+            {
+              "version": "17.3",
+              "versionCodes": {
+                "ARM64_V8A": 173
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable PairIP license check",
+      "description": "Disables PairIP license verification, VM checks, and repeated background checks.",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "ResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "pdb.app",
+          "name": "Pdb",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#6C5CE7",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "2.135.1",
+              "versionCodes": {
+                "ARM64_V8A": 2709,
+                "ARMEABI_V7A": 2709,
+                "X86_64": 2709,
+                "X86": 2709
               },
               "isExperimental": false,
               "minSdk": null,
