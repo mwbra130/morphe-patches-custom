@@ -27,10 +27,8 @@ import app.template.patches.shared.restorePairIpHolders
  */
 @Suppress("unused")
 val glassdoorBypassPairIpPatch = bytecodePatch(
-    name = "Bypass PairIP",
-    description = "Disables Glassdoor's PairIP integrity/licence verification (full VM + " +
-        "native check), restores the real Application class, removes the licence activity, " +
-        "and restores the runtime strings the VM would have provided.",
+    name = "Disable PairIP license check",
+    description = "Disables PairIP license verification, VM checks, and repeated background checks.",
     default = true,
 ) {
     compatibleWith(GLASSDOOR_COMPATIBILITY)

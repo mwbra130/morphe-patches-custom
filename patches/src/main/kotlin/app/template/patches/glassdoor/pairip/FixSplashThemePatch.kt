@@ -5,7 +5,9 @@ import app.template.patches.shared.Constants.GLASSDOOR_COMPATIBILITY
 import org.w3c.dom.Element
 
 /**
- * Gives the launcher activity a Theme.AppCompat theme.
+ * Internal dependency of [glassdoorBypassPairIpPatch] (unnamed, so it
+ * never appears as a separate patch): gives the launcher activity a
+ * Theme.AppCompat theme.
  *
  * Glassdoor's launcher (`MainActivity`) declares `android:theme="@style/Theme.AppStarting"`,
  * whose parent chain is the **splash** theme (`Theme.SplashScreen` → `Base.Theme.SplashScreen`
@@ -22,9 +24,6 @@ import org.w3c.dom.Element
  */
 @Suppress("unused")
 val glassdoorFixSplashThemePatch = resourcePatch(
-    name = "Fix launcher theme (PairIP VM)",
-    description = "Points the launcher activity at the AppCompat @style/AppTheme instead of " +
-        "the splash theme, whose runtime theme-swap lives in the removed PairIP VM.",
     default = false,
 ) {
     compatibleWith(GLASSDOOR_COMPATIBILITY)

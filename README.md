@@ -53,10 +53,9 @@ and the app notes say so plainly instead of pretending otherwise.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Bypass PairIP](#bypass-pairip) | Disables Glassdoor's PairIP integrity/licence verification (full VM + native check), restores the real Application class, removes the licence activity, and restores the runtime strings the VM would have provided. |  |
+| [Disable PairIP license check](#disable-pairip-license-check) | Disables PairIP license verification, VM checks, and repeated background checks. |  |
 | [Disable AppsFlyer](#disable-appsflyer) | No-ops AppsFlyer's start() and logEvent() entry points, so no install attribution or analytics events are sent. |  |
 | [Disable tracker components](#disable-tracker-components) | Disables the AppsFlyer install-referrer receiver/provider and any Google measurement component, turns Crashlytics and Firebase/Google-Analytics collection off, and removes the install-referrer permission. FCM push is kept. |  |
-| [Fix launcher theme (PairIP VM)](#fix-launcher-theme--pairip-vm) | Points the launcher activity at the AppCompat @style/AppTheme instead of the splash theme, whose runtime theme-swap lives in the removed PairIP VM. |  |
 | [Remove ads](#remove-ads) | Removes the advertising-ID, ad-services and install-referrer permissions (and disables any ad-SDK init provider). Glassdoor ships no third-party ad SDK. |  |
 
 </details>
@@ -106,7 +105,7 @@ and the app notes say so plainly instead of pretending otherwise.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Bypass PairIP license check](#bypass-pairip-license-check) | Disables Material Capsule's PairIP / Play licence verification so the app runs after Morphe re-signs it. Restores the real Application class (com.pryshedko.mtisland.App). |  |
+| [Disable PairIP license check](#disable-pairip-license-check) | Disables PairIP license verification, VM checks, and repeated background checks. |  |
 | [Disable trackers](#disable-trackers) | Disables Google Analytics for Firebase measurement and switches off Firebase Analytics / Advertising-ID data collection via the official opt-out flags. |  |
 | [Mock Pro (client-side)](#mock-pro--client-side) | Forces the client-side Pro entitlement (custom colors, card/anim controls, full-size player, app search, widgets, gestures). Material Capsule's premium is a local flag derived from a Play purchase query and stored AES-encrypted on-device — it is NOT server-re-validated, so the whole set opens. No purchase is fabricated; real purchases and restore still work. |  |
 | [Remove ads](#remove-ads) | Material Capsule ships no ad SDK or ad placement; this additionally disables any ad-SDK auto-init provider and removes the advertising-ID / ad-services permissions so no advertising ID is exposed. |  |
@@ -186,7 +185,7 @@ and the app notes say so plainly instead of pretending otherwise.
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [Allow standalone install (split-less APK)](#allow-standalone-install--split-less-apk) | Removes Pdb's base-APK split requirement (requiredSplitTypes=base__abi,base__density) so the single patched APK installs. Required when patching the App Bundle's base APK. |  |
-| [Bypass PairIP license check](#bypass-pairip-license-check) | Disables Pdb's PairIP / Play licence verification so the app runs after Morphe re-signs it. Restores the real Application class (pdb.app.App). |  |
+| [Disable PairIP license check](#disable-pairip-license-check) | Disables PairIP license verification, VM checks, and repeated background checks. |  |
 | [Chat button on profiles](#chat-button-on-profiles) | Adds a 'Chat' entry to the profile screen's ⋯ menu: opens your conversation with that user when one exists, otherwise their profile (channels are server-created — no fake channel making). |  |
 | [Disable trackers](#disable-trackers) | Disables Google Analytics measurement and Yandex AppMetrica telemetry, and turns off Crashlytics/Analytics data collection via their official opt-out flags. |  |
 | [Fix app icon](#fix-app-icon) | Gives the default launcher icon a real foreground. The base APK ships an adaptive icon with a null foreground (the visible icon normally comes from a theme alias enabled at runtime). |  |
@@ -213,7 +212,7 @@ and the app notes say so plainly instead of pretending otherwise.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Bypass PairIP](#bypass-pairip) | Disables Shima+'s PairIP licence/trial verification, restores the real Application class and removes the licence activity. |  |
+| [Disable PairIP license check](#disable-pairip-license-check) | Disables PairIP license verification, VM checks, and repeated background checks. |  |
 | [Disable trackers](#disable-trackers) | Adds the official analytics/Crashlytics collection opt-out flags, disables any Google measurement component and removes the install-referrer permission. Shima+ itself ships no telemetry SDK. |  |
 | [Remove ads](#remove-ads) | Shima+ ships no ad SDK or ad placement; this additionally disables any ad-SDK auto-init provider and removes the advertising-ID / ad-services / install-referrer permissions so no advertising ID is exposed. |  |
 | [Unlock Pro](#unlock-pro) | Forces every "pro_unlock" entitlement check to true, unlocking the client-side Pro features without touching the signed purchase store. | • Unlock Pro |
@@ -270,7 +269,7 @@ and the app notes say so plainly instead of pretending otherwise.
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [Bypass PairIP](#bypass-pairip) | Disables adidas Running's PairIP licence/VM verification, restores the real Application class and bakes the VM's runtime strings (captured from the original app's heap) so Firebase etc. initialize cleanly. NOTE: adidas runs the full PairIP VM whose startup program is the tamper check — the patched app boots past the licence gate but the VM-virtualized init methods cannot be restored without native reverse engineering, so the app may crash after launch. See docs/adidas.md. |  |
+| [Disable PairIP license check](#disable-pairip-license-check) | Disables PairIP license verification, VM checks, and repeated background checks. Warning: the patched app may crash after launch, because some of adidas's code only exists inside the PairIP VM and cannot be restored without native reverse engineering. See docs/adidas.md. |  |
 | [Disable tracker components](#disable-tracker-components) | Disables the Google Analytics measurement receiver/services and the Adjust lifecycle provider, and sets the Firebase/Google Analytics collection opt-outs. |  |
 | [Disable trackers](#disable-trackers) | No-ops the Adjust SDK's event/lifecycle entry points so no attribution or analytics payload is buffered or sent. |  |
 | [Enable dark mode](#enable-dark-mode) | Forces adidas Running into its built-in night theme (RtBaseTheme.Dark) by setting AppCompatDelegate night mode at app startup. |  |

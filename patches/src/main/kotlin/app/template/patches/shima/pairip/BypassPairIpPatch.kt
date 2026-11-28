@@ -18,9 +18,8 @@ import app.template.patches.shared.pairIPManifestPatch
  */
 @Suppress("unused")
 val shimaBypassPairIpPatch = bytecodePatch(
-    name = "Bypass PairIP",
-    description = "Disables Shima+'s PairIP licence/trial verification, restores the " +
-        "real Application class and removes the licence activity.",
+    name = "Disable PairIP license check",
+    description = "Disables PairIP license verification, VM checks, and repeated background checks.",
     default = true,
 ) {
     compatibleWith(SHIMA_COMPATIBILITY)

@@ -45,14 +45,11 @@ import app.template.patches.shared.returnEarly
  */
 @Suppress("unused")
 val adidasBypassPairIpPatch = bytecodePatch(
-    name = "Bypass PairIP",
-    description = "Disables adidas Running's PairIP licence/VM verification, restores the " +
-        "real Application class and bakes the VM's runtime strings (captured from the " +
-        "original app's heap) so Firebase etc. initialize cleanly. NOTE: adidas runs the " +
-        "full PairIP VM whose startup program is the tamper check — the patched app boots " +
-        "past the licence gate but the VM-virtualized init methods cannot be restored " +
-        "without native reverse engineering, so the app may crash after launch. See " +
-        "docs/adidas.md.",
+    name = "Disable PairIP license check",
+    description = "Disables PairIP license verification, VM checks, and repeated background checks. " +
+        "Warning: the patched app may crash after launch, because some of adidas's code " +
+        "only exists inside the PairIP VM and cannot be restored without native reverse " +
+        "engineering. See docs/adidas.md.",
     default = true,
 ) {
     compatibleWith(ADIDAS_RUNNING_COMPATIBILITY)
