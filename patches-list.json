@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "0.8.7",
+  "version": "0.8.8",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -95,121 +95,6 @@
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Bypass PairIP",
-      "description": "Disables adidas Running's PairIP licence/VM verification, restores the real Application class and bakes the VM's runtime strings (captured from the original app's heap) so Firebase etc. initialize cleanly. NOTE: adidas runs the full PairIP VM whose startup program is the tamper check — the patched app boots past the licence gate but the VM-virtualized init methods cannot be restored without native reverse engineering, so the app may crash after launch. See docs/adidas.md.",
-      "default": true,
-      "category": null,
-      "dependencies": [
-        "ResourcePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.runtastic.android",
-          "name": "adidas Running",
-          "description": null,
-          "apkFileType": "APKS",
-          "appIconColor": "#000000",
-          "signatures": [
-            "08c2c1b48f633287e72f1f29f0fe664348b3fce4c12ddc8cafa66494268d9427"
-          ],
-          "targets": [
-            {
-              "version": "14.12.1",
-              "versionCodes": {
-                "ARM64_V8A": 2026110512
-              },
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            },
-            {
-              "version": "14.4.0",
-              "versionCodes": {
-                "ARM64_V8A": 2026011603
-              },
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Bypass PairIP",
-      "description": "Disables Glassdoor's PairIP integrity/licence verification (full VM + native check), restores the real Application class, removes the licence activity, and restores the runtime strings the VM would have provided.",
-      "default": true,
-      "category": null,
-      "dependencies": [
-        "ResourcePatch",
-        "ResourcePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.glassdoor.app",
-          "name": "Glassdoor",
-          "description": null,
-          "apkFileType": "APKS",
-          "appIconColor": "#0CAA41",
-          "signatures": [
-            "417fbc259ee23a858641efaed3229cdca31cd9b514086c91fbe041b5c15fa952"
-          ],
-          "targets": [
-            {
-              "version": "13.15.1",
-              "versionCodes": {
-                "ARM64_V8A": 125125,
-                "ARMEABI_V7A": 125125,
-                "X86_64": 125125,
-                "X86": 125125
-              },
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Bypass PairIP",
-      "description": "Disables Shima+'s PairIP licence/trial verification, restores the real Application class and removes the licence activity.",
-      "default": true,
-      "category": null,
-      "dependencies": [
-        "ResourcePatch"
-      ],
-      "compatiblePackages": [
-        {
-          "packageName": "com.piyush.island",
-          "name": "Shima+ Dynamic Island",
-          "description": null,
-          "apkFileType": "APKS",
-          "appIconColor": "#000000",
-          "signatures": [
-            "eebb863d29141f9157d3c50b47d05d1eb8a734d0c46781b9e3d015b71b751d1d"
-          ],
-          "targets": [
-            {
-              "version": "0.5.1",
-              "versionCodes": {
-                "ARM64_V8A": 9,
-                "ARMEABI_V7A": 9,
-                "X86_64": 9,
-                "X86": 9
-              },
-              "isExperimental": false,
-              "minSdk": 32,
               "description": null
             }
           ]
@@ -527,6 +412,85 @@
     },
     {
       "name": "Disable PairIP license check",
+      "description": "Disables PairIP license verification, VM checks, and repeated background checks. Warning: the patched app may crash after launch, because some of adidas's code only exists inside the PairIP VM and cannot be restored without native reverse engineering. See docs/adidas.md.",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "ResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.runtastic.android",
+          "name": "adidas Running",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#000000",
+          "signatures": [
+            "08c2c1b48f633287e72f1f29f0fe664348b3fce4c12ddc8cafa66494268d9427"
+          ],
+          "targets": [
+            {
+              "version": "14.12.1",
+              "versionCodes": {
+                "ARM64_V8A": 2026110512
+              },
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "14.4.0",
+              "versionCodes": {
+                "ARM64_V8A": 2026011603
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable PairIP license check",
+      "description": "Disables PairIP license verification, VM checks, and repeated background checks.",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "ResourcePatch",
+        "ResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.glassdoor.app",
+          "name": "Glassdoor",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#0CAA41",
+          "signatures": [
+            "417fbc259ee23a858641efaed3229cdca31cd9b514086c91fbe041b5c15fa952"
+          ],
+          "targets": [
+            {
+              "version": "13.15.1",
+              "versionCodes": {
+                "ARM64_V8A": 125125,
+                "ARMEABI_V7A": 125125,
+                "X86_64": 125125,
+                "X86": 125125
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable PairIP license check",
       "description": "Disables PairIP license verification, VM checks, and repeated background checks.",
       "default": true,
       "category": null,
@@ -599,6 +563,42 @@
       "category": null,
       "dependencies": [],
       "compatiblePackages": null,
+      "options": []
+    },
+    {
+      "name": "Disable PairIP license check",
+      "description": "Disables PairIP license verification, VM checks, and repeated background checks.",
+      "default": true,
+      "category": null,
+      "dependencies": [
+        "ResourcePatch"
+      ],
+      "compatiblePackages": [
+        {
+          "packageName": "com.piyush.island",
+          "name": "Shima+ Dynamic Island",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#000000",
+          "signatures": [
+            "eebb863d29141f9157d3c50b47d05d1eb8a734d0c46781b9e3d015b71b751d1d"
+          ],
+          "targets": [
+            {
+              "version": "0.5.1",
+              "versionCodes": {
+                "ARM64_V8A": 9,
+                "ARMEABI_V7A": 9,
+                "X86_64": 9,
+                "X86": 9
+              },
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
       "options": []
     },
     {
@@ -1609,40 +1609,6 @@
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Fix launcher theme (PairIP VM)",
-      "description": "Points the launcher activity at the AppCompat @style/AppTheme instead of the splash theme, whose runtime theme-swap lives in the removed PairIP VM.",
-      "default": false,
-      "category": null,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "com.glassdoor.app",
-          "name": "Glassdoor",
-          "description": null,
-          "apkFileType": "APKS",
-          "appIconColor": "#0CAA41",
-          "signatures": [
-            "417fbc259ee23a858641efaed3229cdca31cd9b514086c91fbe041b5c15fa952"
-          ],
-          "targets": [
-            {
-              "version": "13.15.1",
-              "versionCodes": {
-                "ARM64_V8A": 125125,
-                "ARMEABI_V7A": 125125,
-                "X86_64": 125125,
-                "X86": 125125
-              },
-              "isExperimental": false,
-              "minSdk": 32,
               "description": null
             }
           ]
