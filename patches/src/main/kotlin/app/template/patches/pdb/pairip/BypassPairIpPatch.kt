@@ -24,9 +24,8 @@ import app.template.patches.shared.pairIPManifestPatch
  */
 @Suppress("unused")
 val pdbBypassPairIpPatch = bytecodePatch(
-    name = "Bypass PairIP license check",
-    description = "Disables Pdb's PairIP / Play licence verification so the app runs " +
-        "after Morphe re-signs it. Restores the real Application class (pdb.app.App).",
+    name = "Disable PairIP license check",
+    description = "Disables PairIP license verification, VM checks, and repeated background checks.",
     default = true,
 ) {
     compatibleWith(PDB_COMPATIBILITY)

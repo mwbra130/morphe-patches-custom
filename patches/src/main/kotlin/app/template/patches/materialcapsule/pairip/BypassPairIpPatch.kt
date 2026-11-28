@@ -28,10 +28,8 @@ import app.template.patches.shared.pairIPManifestPatch
  */
 @Suppress("unused")
 val materialCapsuleBypassPairIpPatch = bytecodePatch(
-    name = "Bypass PairIP license check",
-    description = "Disables Material Capsule's PairIP / Play licence verification so the " +
-        "app runs after Morphe re-signs it. Restores the real Application class " +
-        "(com.pryshedko.mtisland.App).",
+    name = "Disable PairIP license check",
+    description = "Disables PairIP license verification, VM checks, and repeated background checks.",
     default = true,
 ) {
     compatibleWith(MATERIAL_CAPSULE_COMPATIBILITY)
